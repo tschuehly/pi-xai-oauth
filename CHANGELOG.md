@@ -9,6 +9,7 @@ Dates below are npm publication dates. The earliest rapid-release series is grou
 ### Fixed
 
 - Fix a refreshed xAI catalog being ignored by hosts that share one provider registry across sessions, such as PI WEB. Every catalog re-registration now reuses the same `streamSimple` callback, so the host sees a models-only update. Before, a host that started while the OAuth token was expired stayed on the Grok 4.6 fallback, and enabled models such as `xai-auth/grok-4.7` matched nothing.
+- WebP and GIF image inputs (for example from Pi's `read` tool) no longer fail locally as `xAI API error: Responses failed`. They are transcoded to PNG before the inline transport budget is allocated, then compacted like any PNG.
 
 ### Changed
 
@@ -16,7 +17,6 @@ Dates below are npm publication dates. The earliest rapid-release series is grou
 - Pi 1.5.0's pi-ai breaking change (the main entry no longer re-exports TypeBox, and tool arguments validate through `@earendil-works/pi-schema`) needs no migration: the Grok-native adapters already import `Type` from `typebox` itself, Pi's extension loader still provides that module, and every tool schema here is plain JSON Schema with no refinements, codecs, or custom formats.
 - The isolated `pi update npm:pi-xai-oauth` check now resolves its temporary sandbox to a real path. Pi 1.5.0 passes npm the agent directory's resolved path (so macOS `/var` becomes `/private/var`), which the previous literal-path assertion rejected; the check still verifies that the update stays inside the temporary agent directory. It also accepts the `--no-audit --no-fund` flags Pi 1.5.0 now adds to package installs, and no other extra arguments.
 - Move the exact `latest` test boundary from Pi 1.5.0 to 1.5.2. Pi 1.5.2 passed the clean packed candidate tests, e2e, loader, CLI update dispatch, and typecheck with no extension changes; Pi 1.5.1's `pi update` package summaries and its grep and OpenAI-compatible empty-`tools` changes touch nothing this package depends on.
-- No runtime changes.
 
 ## 1.7.3 - 2026-10-23
 
